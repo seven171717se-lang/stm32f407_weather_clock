@@ -1,0 +1,36 @@
+# ---------- Keil MDK 编译产物 ----------
+mdk/Objects/
+mdk/Listings/
+*.o
+*.d
+*.crf
+*.axf
+*.hex
+*.bin
+*.elf
+*.map
+*.lst
+*.lnp
+*.htm
+*.dep
+*.ln
+mdk/build_*.log
+
+# ---------- Keil 用户私有设置（窗口布局，含本机用户名） ----------
+*.uvguix.*
+*.uvopt.bak
+*.uvproj.bak
+*.bak
+
+# ---------- 本地凭据，绝对不要提交 ----------
+app/app_config.h
+
+# ---------- 群晖 NAS 元数据（@eaDir 里含本机路径，属垃圾文件） ----------
+@eaDir/
+*@SynoEAStream
+
+# ---------- 编辑器 / 系统 ----------
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
