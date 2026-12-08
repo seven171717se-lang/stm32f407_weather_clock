@@ -2,24 +2,32 @@
 #define __APP_CONFIG_H__
 
 /*
- * 模板文件：复制为 app_config.h 后填写你自己的配置
- *   1. 复制本文件为同目录下的 app_config.h
- *   2. 把下面的值替换成你自己的 WiFi 与天气 API 凭据
- * 说明：app_config.h 已加入 .gitignore，不会提交到 Git。
+ * Template for app/app_config.h.
+ *
+ *   cp app/app_config.example.h app/app_config.h
+ *
+ * then replace the placeholder values below. app/app_config.h is listed in
+ * .gitignore, so your real credentials are never committed.
+ *
+ * NOTE: keep this header ASCII-only, the values end up inside C string
+ * literals and the Keil AC5 compiler on this project is configured for ASCII.
  */
 
-/* ---- WiFi 名称与密码（ESP8266 仅支持 2.4GHz 频段） ---- */
-#define WIFI_SSID       "your_wifi_ssid"
-#define WIFI_PASSWORD   "your_wifi_password"
+/* Wi-Fi access point the board joins on boot. */
+#define WIFI_SSID           "your-wifi-ssid"
+#define WIFI_PASSWORD       "your-wifi-password"
 
-/* ---- 心知天气（Seniverse）API Key，免费申请：https://www.seniverse.com ---- */
-#define SENIVERSE_KEY   "your_seniverse_key"
+/*
+ * Seniverse (Xinzhi Weather) API key used by the outdoor weather widget.
+ * Register at https://www.seniverse.com/ and copy the key from the console.
+ */
+#define WEATHER_API_KEY     "your-seniverse-api-key"
 
-/* ---- 城市：心知天气 location 参数，支持拼音或 Location ID ---- */
-#define WEATHER_CITY    "Yibin"
-
-/* ---- 由上面两项拼出请求地址（相邻字符串字面量会自动拼接） ---- */
-#define WEATHER_API_URL "https://api.seniverse.com/v3/weather/now.json?key=" SENIVERSE_KEY \
-                        "&location=" WEATHER_CITY "&language=en&unit=c"
+/*
+ * City shown on the main page. Use the pinyin form ("Yibin", "Hefei") or the
+ * Seniverse location id ("WTEMH46Z5N09"); the value is inserted into the
+ * request URL verbatim, so non-ASCII names would need URL encoding.
+ */
+#define WEATHER_LOCATION    "Yibin"
 
 #endif /* __APP_CONFIG_H__ */

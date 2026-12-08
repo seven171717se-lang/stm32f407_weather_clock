@@ -1,0 +1,200 @@
+{
+    // 5 个任务：编译 / 重新编译 / 烧录（先编译）/ 烧录备用（先编译）/ 清理。
+    // 实际动作都在 .vscode/keil_build.ps1 里，这里只负责参数、快捷键和报错解析。
+    // 用法与踩坑记录见 mdk/README_VSCODE.md。
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "编译 (Build)",
+            "detail": "UV4 -b，增量编译，只重编改动过的文件",
+            "type": "process",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/.vscode/keil_build.ps1",
+                "-Action",
+                "build"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$keil-compile-error",
+                "$keil-compile-warning"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "clear": true,
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "重新编译 (Rebuild All)",
+            "detail": "UV4 -r，全量重编",
+            "type": "process",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/.vscode/keil_build.ps1",
+                "-Action",
+                "rebuild"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$keil-compile-error",
+                "$keil-compile-warning",
+                "$keil-link-error",
+                "$keil-link-warning"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "clear": true,
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "烧录 (Flash)",
+            "detail": "先编译，再用 UV4 -f 经 ST-Link 下载（失败自动重试一次）",
+            "type": "process",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/.vscode/keil_build.ps1",
+                "-Action",
+                "flash"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "编译 (Build)",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "clear": true,
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "烧录备用 (STM32CubeProgrammer)",
+            "detail": "先编译，再用 STM32_Programmer_CLI 下载并校验",
+            "type": "process",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/.vscode/keil_build.ps1",
+                "-Action",
+                "flash",
+                "-FlashTool",
+                "cube"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "编译 (Build)",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "clear": true,
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "清理 (Clean)",
+            "detail": "UV4 -c，删除 Objects/ 下的中间文件",
+            "type": "process",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/.vscode/keil_build.ps1",
+                "-Action",
+                "clean"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "clear": true,
+                "panel": "dedicated"
+            }
+        }
+    ],
+    "problemMatchers": [
+        {
+            "name": "keil-compile-error",
+            "owner": "cpp",
+            "source": "armcc",
+            "severity": "error",
+            "fileLocation": ["autoDetect", "${workspaceFolder}"],
+            "pattern": {
+                "regexp": "^(.*)\\((\\d+)\\):\\s+error:\\s+(#\\d+(?:-[A-Z])?):\\s+(.*)$",
+                "file": 1,
+                "line": 2,
+                "code": 3,
+                "message": 4
+            }
+        },
+        {
+            "name": "keil-compile-warning",
+            "owner": "cpp",
+            "source": "armcc",
+            "severity": "warning",
+            "fileLocation": ["autoDetect", "${workspaceFolder}"],
+            "pattern": {
+                "regexp": "^(.*)\\((\\d+)\\):\\s+warning:\\s+(#\\d+(?:-[A-Z])?):\\s+(.*)$",
+                "file": 1,
+                "line": 2,
+                "code": 3,
+                "message": 4
+            }
+        },
+        {
+            "name": "keil-link-error",
+            "owner": "cpp",
+            "source": "armlink",
+            "severity": "error",
+            "fileLocation": ["autoDetect", "${workspaceFolder}"],
+            "pattern": {
+                "regexp": "^(.*?):\\s+Error:\\s+(L\\d+[A-Z]?):\\s+(.*)$",
+                "file": 1,
+                "code": 2,
+                "message": 3
+            }
+        },
+        {
+            "name": "keil-link-warning",
+            "owner": "cpp",
+            "source": "armlink",
+            "severity": "warning",
+            "fileLocation": ["autoDetect", "${workspaceFolder}"],
+            "pattern": {
+                "regexp": "^(.*?):\\s+Warning:\\s+(L\\d+[A-Z]?):\\s+(.*)$",
+                "file": 1,
+                "code": 2,
+                "message": 3
+            }
+        }
+    ]
+}

@@ -1,12 +1,10 @@
-#include <stdint.h>
+ï»¿#include <stdint.h>
 #include <string.h>
 #include <stdio.h>
-#include "st7789.h"
-#include "font.h"
-#include "image.h"
+#include "ui.h"
 #include "page.h"
 #include "app.h"
-#include "app.h"
+#include "wifi.h"
 #include "rtc.h"
 
 
@@ -18,32 +16,32 @@ static uint16_t color_bg_time = mkcolor(252,252,250);//grey
 
 void main_page_dispaly(void)			
 {
-	st7789_fill_color(0,0,ST7789_WIDTH-1,ST7789_HEIGHT-1,color_black);
+	ui_fill_color(0,0,UI_WIDTH-1,UI_HEIGHT-1,color_black);
 	
     do {
-        st7789_fill_color(15, 15, 224, 154, color_bg_time);
-        // wifiÍ¼±ê
-        st7789_draw_image(23, 20, &icon_wifi);
+        ui_fill_color(15, 15, 224, 154, color_bg_time);
+        // wifiå›¾æ ‡
+        ui_draw_image(23, 20, &icon_wifi);
         main_page_redraw_wifi_ssid(WIFI_SSID);
-        st7789_write_string(25, 42, "--:--", mkcolor(0, 0, 0), color_bg_time, &font76_maple_extrabold);
-        st7789_write_string(35, 121, "----/--/-- ÐÇÆÚËÄ", mkcolor(143, 143, 143), color_bg_time, &font20_maple_bold);
+        ui_write_string(25, 42, "--:--", mkcolor(0, 0, 0), color_bg_time, &font76_maple_extrabold);
+        ui_write_string(35, 121, "----/--/-- æ˜ŸæœŸå››", mkcolor(143, 143, 143), color_bg_time, &font20_maple_bold);
     } while (0);
 		
     do {
-	      st7789_fill_color(15,165,114,304,color_bg_inner);
-        st7789_write_string(19, 170, "ÊÒÄÚ»·¾³", color_black, color_bg_inner, &font24_maple_semibold);
-        st7789_write_string(91, 191, "C",color_black, color_bg_inner, &font32_maple_bold);
-        st7789_write_string(91, 262, "%", color_black, color_bg_inner, &font32_maple_bold);
+	      ui_fill_color(15,165,114,304,color_bg_inner);
+        ui_write_string(19, 170, "å®¤å†…çŽ¯å¢ƒ", color_black, color_bg_inner, &font24_maple_semibold);
+        ui_write_string(91, 191, "C",color_black, color_bg_inner, &font32_maple_bold);
+        ui_write_string(91, 262, "%", color_black, color_bg_inner, &font32_maple_bold);
         main_page_redraw_inner_temperature(999.9f);
         main_page_redraw_inner_humidity(999.9f);
 
     } while (0);
     do {
-	      st7789_fill_color(125,165,224,304,color_bg_outdoor);
-		   	main_page_redraw_outdoor_city("ÒË±ö");
+	      ui_fill_color(125,165,224,304,color_bg_outdoor);
+		   	main_page_redraw_outdoor_city("å®œå®¾");
 			  main_page_redraw_outdoor_temperature(999.9f);
-        st7789_write_string(201, 191, "C",color_black, color_bg_outdoor, &font32_maple_bold);
-	      st7789_draw_image(139,245, &icon_wenduji);
+        ui_write_string(201, 191, "C",color_black, color_bg_outdoor, &font32_maple_bold);
+	      ui_draw_image(139,245, &icon_wenduji);
         main_page_redraw_outdoor_weather_icon(-1);
     } while (0);	
 }
@@ -56,7 +54,7 @@ void main_page_redraw_wifi_ssid(const char *ssid)
 {
     char str[21];
     snprintf(str, sizeof(str), "%20s", ssid);
-    st7789_write_string(50, 23, str, mkcolor(143, 143, 143), color_bg_time, &font16_maple);
+    ui_write_string(50, 23, str, mkcolor(143, 143, 143), color_bg_time, &font16_maple);
 }
 
 void main_page_redraw_inner_temperature(float temperature)
@@ -64,24 +62,22 @@ void main_page_redraw_inner_temperature(float temperature)
     char str[3] = {'-', '-'};
     if (temperature > -10.0f && temperature <= 100.0f)
         snprintf(str, sizeof(str), "%2.0f", temperature);
-    st7789_write_string(30, 192, str, mkcolor(0, 0, 0), color_bg_inner, &font54_maple_semibold);
+    ui_write_string(30, 192, str, mkcolor(0, 0, 0), color_bg_inner, &font54_maple_semibold);
 }
 
 void main_page_redraw_inner_humidity(float humidity)
 {
-    char str[3] = {'-', '-'};
+    char str[3];
     if (humidity > 0.0f && humidity <= 99.99f)
-    {
         snprintf(str, sizeof(str), "%2.0f", humidity);
-    }
-    st7789_write_string(30, 245, str, color_black, color_bg_inner, &font54_maple_semibold);
+        ui_write_string(30, 245, str, color_black, color_bg_inner, &font54_maple_semibold);
 }
 
 void main_page_redraw_outdoor_city(const char *city)
 {
     char str[9];
     snprintf(str, sizeof(str), "%s", city);
-    st7789_write_string(127, 170, str, mkcolor(0, 0, 0), color_bg_outdoor, &font24_maple_semibold);
+    ui_write_string(127, 170, str, mkcolor(0, 0, 0), color_bg_outdoor, &font24_maple_semibold);
 }
 
 void main_page_redraw_outdoor_temperature(float temperature)
@@ -89,7 +85,7 @@ void main_page_redraw_outdoor_temperature(float temperature)
     char str[3] = {'-', '-'};
     if (temperature > -10.0f && temperature <= 100.0f)
         snprintf(str, sizeof(str), "%2.0f", temperature);
-    st7789_write_string(135, 190, str, mkcolor(0, 0, 0), color_bg_outdoor, &font54_maple_bold);
+    ui_write_string(135, 190, str, mkcolor(0, 0, 0), color_bg_outdoor, &font54_maple_bold);
 }
 
 void main_page_redraw_outdoor_weather_icon(const int code)
@@ -109,23 +105,23 @@ void main_page_redraw_outdoor_weather_icon(const int code)
         icon = &icon_leizhenyu;
     else if (code == 20 || code == 21 || code == 22 || code == 23 || code == 24 || code == 25)
         icon = &icon_zhongxue;
-    else // ÑïÉ³¡¢Áú¾í·çµÈ
+    else // æ‰¬æ²™ã€æµ®å°˜ç­‰
         icon = &icon_na;
-    st7789_draw_image(166, 246, icon);
+    ui_draw_image(166, 246, icon);
 }
 
 void main_page_redraw_date(rtc_date_time_t *date)
 {
-    char str[18];
-    snprintf(str, sizeof(str), "%04u/%02u/%02u ÐÇÆÚ%s", date->year, date->month, date->day,
-        date->weekday == 1 ? "Ò»" :
-        date->weekday == 2 ? "¶þ" :
-        date->weekday == 3 ? "Èý" :
-        date->weekday == 4 ? "ËÄ" :
-        date->weekday == 5 ? "Îå" :
-        date->weekday == 6 ? "Áù" :
-        date->weekday == 7 ? "Ìì" : "X");
-    st7789_write_string(35, 121, str, mkcolor(143, 143, 143), color_bg_time, &font20_maple_bold);
+    char str[24];
+    snprintf(str, sizeof(str), "%04u/%02u/%02u æ˜ŸæœŸ%s", date->year, date->month, date->day,
+        date->weekday == 1 ? "ä¸€" :
+        date->weekday == 2 ? "äºŒ" :
+        date->weekday == 3 ? "ä¸‰" :
+        date->weekday == 4 ? "å››" :
+        date->weekday == 5 ? "äº”" :
+        date->weekday == 6 ? "å…­" :
+        date->weekday == 7 ? "å¤©" : "X");
+    ui_write_string(35, 121, str, mkcolor(143, 143, 143), color_bg_time, &font20_maple_bold);
 }
 
 void main_page_redraw_time(rtc_date_time_t *time)
@@ -133,5 +129,5 @@ void main_page_redraw_time(rtc_date_time_t *time)
     char str[6];
     char comma = (time->second % 2 == 0) ? ':' : ' ';
     snprintf(str, sizeof(str), "%02u%c%02u", time->hour, comma, time->minute);
-    st7789_write_string(25, 42, str, mkcolor(0, 0, 0), color_bg_time, &font76_maple_extrabold);
+    ui_write_string(25, 42, str, mkcolor(0, 0, 0), color_bg_time, &font76_maple_extrabold);
 }

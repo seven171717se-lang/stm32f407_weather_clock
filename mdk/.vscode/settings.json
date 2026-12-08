@@ -1,0 +1,38 @@
+{
+  // ---------------------------------------------------------------------
+  // Keil + VS Code 工作区设置（放在 mdk 文件夹里，和 stm32f407.uvprojx 同级）
+  // ---------------------------------------------------------------------
+
+  // 让 Keil Assistant 扩展也能直接找到 UV4.exe（否则它每次都要手动填路径）
+  "KeilAssistant.MDK.Uv4Path": "D:\\stm32\\Tools\\keil5\\keil5_core\\UV4\\UV4.exe",
+  "KeilAssistant.Project.ExcludeList": "template.uvproj template.uvprojx",
+
+  // 把 Keil 的工程文件当 XML 显示，方便直接看配置
+  "files.associations": {
+    "*.uvprojx": "xml",
+    "*.uvoptx": "xml",
+    "*.uvproj": "xml",
+    "*.uvgui.*": "plaintext"
+  },
+
+  // IntelliSense：按 AC5 的实际情况配置（详见 c_cpp_properties.json）
+  "C_Cpp.default.cStandard": "c99",
+  "C_Cpp.intelliSenseEngine": "default",
+  "C_Cpp.errorSquiggles": "enabled",
+  "C_Cpp.autoAddFileAssociations": false,
+  "C_Cpp.loggingLevel": "Warning",
+
+  // 把 ST-LINK_gdbserver 的原始输出落到文件里（F5 调试时可核对 Programming/Verify 结果）
+  "cortex-debug.dbgServerLogfile": "${workspaceFolder}/.vscode/gdbserver.log",
+
+  // 编译产物不要出现在搜索 / 资源管理器噪音里（可选，按需删）
+  "search.exclude": {
+    "**/Objects": true,
+    "**/Listings": true,
+    "**/.vscode/keil_*.log": true
+  },
+  "files.watcherExclude": {
+    "**/Objects/**": true,
+    "**/Listings/**": true
+  }
+}

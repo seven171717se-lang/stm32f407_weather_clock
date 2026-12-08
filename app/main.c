@@ -3,34 +3,41 @@
 #include <stdio.h>
 #include "page.h"
 #include "app.h"
+#include "workqueue.h"	
 #include "page.h"
-#include "cpu_tick.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include "ui.h"
+#include "wifi.h"
 
-
-// 天气 API 地址在 app_config.h 中通过 WEATHER_API_URL 配置
 extern void  board_lowlevel_init(void);
 extern void  board_init(void);
 
+static void main_init(void *param)
+{
+    board_init();
+	workqueue_init();
+	ui_init();
+	welcome_page_dispaly();
+	wifi_init();
+	wifi_page_dispaly();
+	wifi_wait_connect();
+    main_page_dispaly();
+    app_init();
+	vTaskDelete(NULL);
+}
 int main(void)
 {
-	  board_lowlevel_init();
-    board_init();
-	
-		welcome_page_dispaly();
-	  wifi_init();
-	  wifi_page_dispaly();
-	  wifi_wait_connect();
+	board_lowlevel_init();
 
-    main_loop_init();
-	
-		main_page_dispaly();
+	xTaskCreate(main_init, "init", 1024, NULL, 9, NULL);
 
+	vTaskStartScheduler();
 
-	  while(1)
-		{	
-		 main_loop();
-		}
-
+	while(1)
+	{
+		;
+	}
 }
 
 

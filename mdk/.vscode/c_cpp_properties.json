@@ -1,0 +1,47 @@
+{
+    "configurations": [
+        {
+            "name": "stm32f407",
+            "includePath": [
+                "${workspaceFolder}",
+                "${workspaceFolder}/../firmware/cmsis/device",
+                "${workspaceFolder}/../firmware/cmsis/core",
+                "${workspaceFolder}/../firmware/driver/inc",
+                "${workspaceFolder}/../driver/console",
+                "${workspaceFolder}/../driver/esp_at",
+                "${workspaceFolder}/../driver/st7789",
+                "${workspaceFolder}/../driver/rtc",
+                "${workspaceFolder}/../driver/aht20",
+                "${workspaceFolder}/../driver/tim_delay",
+                "${workspaceFolder}/../driver/key",
+                "${workspaceFolder}/../driver/led",
+                "${workspaceFolder}/../app",
+                "${workspaceFolder}/../app/page",
+                "${workspaceFolder}/../app/font",
+                "${workspaceFolder}/../app/image",
+                "${workspaceFolder}/../third_lib/freertos/include",
+                "${workspaceFolder}/../third_lib/freertos/portable"
+            ],
+            "defines": [
+                "STM32F40_41xxx",
+                "USE_STDPERIPH_DRIVER",
+                "HSE_VALUE=8000000",
+                "__weak=__attribute__((weak))",
+                "__va_start(a,b)=__builtin_va_start(a,b)",
+                "__va_end(a)=__builtin_va_end(a)",
+                "__va_arg(ap,t)=__builtin_va_arg(ap,t)"
+            ],
+            "cStandard": "gnu99",
+            "intelliSenseMode": "windows-gcc-arm",
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/**",
+                    "${workspaceFolder}/../**"
+                ],
+                "limitSymbolsToIncludedHeaders": true,
+                "databaseFilename": ""
+            }
+        }
+    ],
+    "version": 4
+}

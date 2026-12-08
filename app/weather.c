@@ -16,9 +16,9 @@ bool parse_seniverse_response(const char *response, weather_info_t *info)
 		return false;
 
 	const char *name_response = strstr(location_response, "\"name\":");
-	if (name_response == NULL || sscanf(name_response, "\"name\":\"%31[^\"]\"", info->city) != 1)
+	if (name_response)
 	{
-		return false;
+		sscanf(name_response, "\"name\":\"%31[^\"]\"", info->city);
 	}
 
 	const char *path_response = strstr(location_response, "\"path\":");
@@ -32,24 +32,24 @@ bool parse_seniverse_response(const char *response, weather_info_t *info)
 		return false;
 
 	const char *text_response = strstr(now_response, "\"text\":");
-	if (text_response == NULL || sscanf(text_response, "\"text\":\"%15[^\"]\"", info->weather) != 1)
+	if (text_response)
 	{
-		return false;
+		sscanf(text_response, "\"text\":\"%15[^\"]\"", info->weather);
 	}
 
 	const char *code_response = strstr(now_response, "\"code\":");
-	if (code_response == NULL || sscanf(code_response, "\"code\":\"%d\"", &info->weather_code) != 1)
+	if (code_response)
 	{
-		return false;
+		sscanf(code_response, "\"code\":\"%d\"", &info->weather_code);
 	}
 
 	char temperature_str[16] = { 0 };
 	const char *temperature_response = strstr(now_response, "\"temperature\":");
-	if (temperature_response == NULL || sscanf(temperature_response, "\"temperature\":\"%15[^\"]\"", temperature_str) != 1)
+	if (temperature_response)
 	{
-		return false;
+		if (sscanf(temperature_response, "\"temperature\":\"%15[^\"]\"", temperature_str) == 1)
+			info->temperature = atof(temperature_str);
 	}
-	info->temperature = atof(temperature_str);
 
 	return true;
 }

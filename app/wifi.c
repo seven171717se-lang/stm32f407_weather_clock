@@ -2,10 +2,12 @@
 #include "stdio.h"
 #include "page.h"
 #include <stdint.h>
-#include "cpu_tick.h"
-#include "app.h"
+#include "wifi.h"
+#include "FreeRTOS.h"
+#include "task.h"
 
-void wifi_init(void)
+
+void wifi_init()
 {
     if (!esp_at_init())
     {
@@ -41,13 +43,13 @@ void wifi_init(void)
 
 void wifi_wait_connect(void)
 {  
- 	 printf("[WIFI] connecting\n");
-   esp_at_connect_wifi(WIFI_SSID,WIFI_PASSWORD,NULL);
+ 	 printf("[WIFI] connect faild\n");
+   esp_at_connect_wifi(WIFI_SSID, WIFI_PASSWORD ,NULL);
 
 
    for(uint32_t i = 0;i < 10 * 1000; i += 100)
 	{ 
-		cpu_delay_ms(100);
+    vTaskDelay(pdMS_TO_TICKS(100)); 
 		esp_wifi_info_t wifi = { 0 };
 		
     if (esp_at_get_wifi_info(&wifi) && wifi.connected)

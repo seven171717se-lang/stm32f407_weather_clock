@@ -1,0 +1,17 @@
+{
+  // 用 VS Code 打开这个文件（File > Open Workspace from File...）可以同时看到
+  // 整个工程源码（app/ driver/ firmware/）和 Keil 工程目录（mdk/）。
+  // 编译/烧录任务来自 mdk\.vscode\tasks.json，${workspaceFolder} 会解析成 mdk 文件夹。
+  // 只想一键编译、不想选任务的话，直接单独打开 mdk 文件夹更省事。
+  "folders": [
+    { "name": "STM32F4_weather_clock (全部源码)", "path": "." },
+    { "name": "mdk (Keil 工程)", "path": "mdk" }
+  ],
+  "settings": {
+    "files.associations": {
+      "*.uvprojx": "xml",
+      "*.uvoptx": "xml",
+      "*.uvproj": "xml"
+    }
+  }
+}

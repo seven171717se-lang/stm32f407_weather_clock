@@ -1,7 +1,5 @@
-#include <stdio.h>
 #include <string.h>
 #include "stm32f4xx.h"
-#include "cpu_tick.h"
 #include "rtc.h"
 
 void rtc_init(void)
@@ -58,16 +56,10 @@ static void _rtc_get_time_once(rtc_date_time_t *date_time)
 void rtc_set_time(const rtc_date_time_t *date_time)
 {
     rtc_date_time_t rtime;
-    for (uint32_t t = 0; t < 100; t++)
-    {
+    do {
         _rtc_set_time_once(date_time);
         _rtc_get_time_once(&rtime);
-        if (date_time->second == rtime.second)
-            return;
-        cpu_delay_ms(1);
-    }
-    
-    printf("[RTC] set time verify failed\n");
+    } while (date_time->second != rtime.second);
 }
 
 void rtc_get_time(rtc_date_time_t *date_time)
